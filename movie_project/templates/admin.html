@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Add Movie</title>
+    <style>
+        body { font-family: sans-serif; background: #2c3e50; color: white; display: flex; justify-content: center; padding: 50px; }
+        form { background: white; color: black; padding: 30px; border-radius: 10px; width: 400px; }
+        input, textarea, select { width: 100%; margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 100%; background: #27ae60; color: white; border: none; padding: 15px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        <h2>➕ Add New Movie</h2>
+        <input type="text" name="title" placeholder="Movie Title" required>
+        <input type="text" name="genre" placeholder="Genre (e.g. Action/Sports)" required>
+        <input type="number" step="0.1" name="rating" placeholder="Rating (e.g. 8.5)" required>
+        <select name="industry">
+            <option value="Bollywood">Bollywood</option>
+            <option value="Hollywood">Hollywood</option>
+            <option value="Bhojpuri">Bhojpuri</option>
+            <option value="Tollywood">Tollywood</option>
+        </select>
+        <input type="text" name="poster" placeholder="Poster Image URL">
+        <textarea name="desc" placeholder="Movie Description"></textarea>
+        <input type="text" name="trailer" placeholder="YouTube Trailer Link">
+        <button type="submit">Save Movie to Database</button>
+    </form>
+</body>
+</html>

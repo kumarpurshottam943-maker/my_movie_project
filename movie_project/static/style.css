@@ -1,0 +1,244 @@
+/* --- Professional IT Sector Premium Design --- */
+:root {
+    --primary-red: #e50914; /* Netflix Red */
+    --bg-black: #0f1014;
+    --card-bg: #1a1c22;
+    --text-main: #ffffff;
+    --text-dim: #a0a0a0;
+    --accent-gold: #f1c40f;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Premium Sticky Navbar --- */
+.navbar {
+    background: rgba(15, 16, 20, 0.85);
+    backdrop-filter: blur(15px); /* Modern Glass Effect */
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--primary-red);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--primary-red); }
+
+/* Special Admin & Action Buttons */
+.admin-btn { background: #27ae60 !important; border-radius: 4px; padding: 6px 15px !important; font-size: 13px !important; }
+.login-btn { background: var(--primary-red) !important; color: white !important; border-radius: 4px; }
+.logout-btn { background: transparent !important; border: 1px solid #444; color: white !important; }
+
+/* --- Analytics Bar --- */
+.stats-bar {
+    background: linear-gradient(90deg, #1a1c22, #0f1014);
+    color: var(--text-dim);
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    letter-spacing: 1px;
+}
+
+/* --- Modern Tabs & Filters --- */
+.industry-tabs {
+    padding: 30px 5% 10px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 10px 22px;
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.4s ease;
+}
+
+.tab-btn:hover {
+    background: var(--primary-red);
+    border-color: var(--primary-red);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.3);
+}
+
+/* --- Floating Search Section --- */
+.filter-section {
+    position: sticky;
+    top: 68px;
+    z-index: 1000;
+    background: rgba(15, 16, 20, 0.9);
+    padding: 15px 0;
+    backdrop-filter: blur(10px);
+}
+
+.search-container {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    background: #252830;
+    border-radius: 50px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-container input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-btn {
+    background: var(--primary-red);
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+/* --- Movie Grid & Card Design --- */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 30px;
+    padding: 40px 6%;
+}
+
+.movie-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 310px;
+    position: relative;
+}
+
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Info Section */
+.movie-info { padding: 18px; }
+
+.movie-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.genre-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--primary-red);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.description-text {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    height: 40px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+/* --- Buttons Container --- */
+.rating-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+}
+
+.rating { color: var(--accent-gold); font-size: 14px; }
+
+.trailer-btn, .share-btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.trailer-btn { background: white; color: black; }
+.trailer-btn:hover { background: var(--primary-red); color: white; }
+
+.share-btn { background: var(--glass); color: white; border: 1px solid rgba(255,255,255,0.1); }
+.share-btn:hover { background: #444; }
+
+/* Empty State */
+.no-movies { text-align: center; grid-column: 1/-1; padding: 100px; color: var(--text-dim); }

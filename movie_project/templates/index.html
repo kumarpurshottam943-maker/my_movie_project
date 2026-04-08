@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+    <div class="logo">🎬 Movie Recommendation</div>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        
+        {% if user == 'Rohit Chaurasiya' %}
+            <li><a href="/admin_add_movie" class="admin-btn">➕ Add Movie</a></li>
+        {% endif %}
+
+        {% if user %}
+            <li style="color: #f1c40f; font-weight: bold;">Welcome, {{ user }}</li>
+            <li><a href="/logout" class="logout-btn">Logout</a></li>
+        {% else %}
+            <li class="login-item"><a href="/login" class="login-btn">Login</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+    <div style="text-align: center; background: #eef2f3; padding: 8px; font-size: 13px; border-bottom: 1px solid #ddd;">
+        📊 <b>Total Movies:</b> {{ stats.total }} | 🚀 <b>Status:</b> High Performance Mode
+    </div>
+
+    <div class="industry-tabs">
+        <a href="/" class="tab-btn">All</a>
+        <a href="/?industry=Bollywood" class="tab-btn">Hindi</a>
+        <a href="/?industry=Hollywood" class="tab-btn">English</a>
+        <a href="/?industry=Bhojpuri" class="tab-btn">Bhojpuri</a>
+        <a href="/?industry=Tollywood" class="tab-btn">South</a>
+        <a href="/?top_rated=1" class="tab-btn" style="background: #f1c40f; color: black; border-color: #d4ac0d;">🔥 Top Rated (8.5+)</a>
+    </div>
+
+    <section class="filter-section">
+        <form action="/" method="GET" class="search-container">
+            <input type="text" name="search" placeholder="Search movies by name..." value="{{ request.args.get('search', '') }}">
+            <button type="submit" class="search-btn">🔍 Search</button>
+        </form>
+    </section>
+
+    <main class="content">
+        <h2 class="section-title">Recommended Movies</h2>
+        <div class="movie-grid">
+            {% if movies %}
+                {% for movie in movies %}
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="{{ movie.poster_url }}" 
+                             alt="{{ movie.title }}" 
+                             referrerpolicy="no-referrer"
+                             onerror="this.onerror=null; this.src='/static/posters/{{ movie.title }}.jpg';">
+                    </div>
+                    <div class="movie-info">
+                        <h3>{{ movie.title }}</h3>
+                        
+                        <p class="genre-tag">📂 <b>Type:</b> {{ movie.genre }}</p>
+                        
+                        <p class="description-text">{{ movie.description }}</p>
+                        
+                        <div class="rating-action" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 10px; gap: 5px;">
+                            <span class="rating">⭐ {{ movie.rating }}</span>
+                            
+                            <div class="buttons-group" style="display: flex; gap: 5px;">
+                                {% if movie.trailer_url %}
+                                    <a href="{{ movie.trailer_url }}" target="_blank" rel="noopener noreferrer" class="trailer-btn">Watch</a>
+                                    <button onclick="copyLink('{{ movie.trailer_url }}', '{{ movie.title }}')" class="share-btn">🔗 Share</button>
+                                {% else %}
+                                    <a href="https://www.youtube.com/results?search_query={{ movie.title }}+official+trailer" target="_blank" class="trailer-btn">Search</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="text-align: center; grid-column: 1 / -1; padding: 50px;">क्षमा करें! कोई मूवी नहीं मिली।</p>
+            {% endif %}
+        </div>
+    </main>
+
+    <script>
+    function copyLink(url, title) {
+        if (!url || url === 'None') {
+            alert("Link available nahi hai!");
+            return;
+        }
+        navigator.clipboard.writeText("Bhai, ye movie dekh: " + title + " ka trailer yahan hai: " + url).then(() => {
+            alert("Trailer link copy ho gaya! Ab WhatsApp par paste karke dosto ko share karo.");
+        });
+    }
+    </script>
+
+</body>
+</html>

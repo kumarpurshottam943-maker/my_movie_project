@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Movie App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Login Box ko beech mein laane ke liye thoda extra style */
+        .login-box { 
+            max-width: 350px; 
+            margin: 100px auto; 
+            padding: 30px; 
+            background: #fff; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            text-align: center;
+        }
+        .login-box input { 
+            width: 100%; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+        }
+        .submit-btn { 
+            width: 100%; 
+            padding: 10px; 
+            background: #f1c40f; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Login</h2>
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="submit-btn">Login Karein</button>
+        </form>
+        <p>Naya account chahiye? <a href="/signup">Sign Up</a></p>
+    </div>
+</body>
+</html>

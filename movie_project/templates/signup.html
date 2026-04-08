@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Movie Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .auth-container { max-width: 400px; margin: 100px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .auth-container h2 { text-align: center; color: #2c3e50; }
+        .auth-form input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .auth-btn { width: 100%; padding: 10px; background: #f1c40f; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Naya Account Banaye</h2>
+        <form action="/signup" method="POST" class="auth-form">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="auth-btn">Register Karein</button>
+        </form>
+        <p style="text-align:center; margin-top:15px;">Pahle se account hai? <a href="/login">Login karein</a></p>
+    </div>
+</body>
+</html>
